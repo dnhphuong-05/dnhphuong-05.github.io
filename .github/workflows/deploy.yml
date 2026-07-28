@@ -42,7 +42,7 @@ jobs:
       - name: Locate build output
         id: locate
         run: |
-          OUT_DIR=$(find my-portfolio/dist -maxdepth 2 -name index.html -exec dirname {} \; | head -n 1)
+          OUT_DIR=$(find my-portfolio/dist -name index.html -exec dirname {} \; | head -n 1)
           if [ -z "$OUT_DIR" ]; then
             echo "Khong tim thay index.html trong dist/. Kiem tra lai buoc build."
             exit 1

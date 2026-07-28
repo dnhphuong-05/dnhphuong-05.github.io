@@ -1,0 +1,30 @@
+<div class="masthead">
+  <div class="masthead-inner">
+    <span class="masthead-issue">{{ issueLabel() }}</span>
+    <a class="masthead-name" href="#top">Đặng Ngọc Hoài Phương</a>
+    <nav class="masthead-nav">
+      @for (link of navLinks; track link.href) {
+        <a [href]="link.href">{{ link.label[lang()] }}</a>
+      }
+    </nav>
+    <div class="masthead-lang" role="group" aria-label="Language switch">
+      <button
+        type="button"
+        class="masthead-lang-btn"
+        [class.active]="lang() === 'en'"
+        (click)="setLang('en')"
+      >
+        EN
+      </button>
+      <span class="masthead-lang-sep">|</span>
+      <button
+        type="button"
+        class="masthead-lang-btn"
+        [class.active]="lang() === 'vi'"
+        (click)="setLang('vi')"
+      >
+        VI
+      </button>
+    </div>
+  </div>
+</div>

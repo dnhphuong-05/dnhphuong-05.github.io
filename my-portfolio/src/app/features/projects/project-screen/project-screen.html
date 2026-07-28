@@ -1,0 +1,106 @@
+@if (currentProject(); as p) {
+  <div class="screen" [style]="screenStyle()">
+    <span class="screen-asterisk screen-asterisk-left">✱</span>
+    <span class="screen-asterisk screen-asterisk-right">✱</span>
+    <p class="screen-vertical-text screen-vertical-left">{{ p.title[lang()] }}</p>
+    <p class="screen-vertical-text screen-vertical-right">{{ ui().eyebrow }}</p>
+
+    <button
+      type="button"
+      class="screen-nav screen-nav-prev"
+      (click)="prevProject()"
+      [attr.aria-label]="ui().prevProject"
+    >
+      ‹
+    </button>
+    <button
+      type="button"
+      class="screen-nav screen-nav-next"
+      (click)="nextProject()"
+      [attr.aria-label]="ui().nextProject"
+    >
+      ›
+    </button>
+
+    <div class="screen-body">
+      <div class="screen-media" [class]="'layout-' + mediaLayout()">
+        @for (img of displayImages(); track img + $index) {
+          <img
+            class="screen-media-img"
+            [src]="img"
+            [alt]="p.title[lang()]"
+            (click)="openLightbox(img, $event)"
+          />
+        }
+        @if (p.images.length > 1) {
+          <div class="screen-media-nav">
+            <button type="button" (click)="prevImage()" [attr.aria-label]="ui().prevImage">
+              ←
+            </button>
+            <span class="screen-media-count">{{ imageIndex() + 1 }} / {{ p.images.length }}</span>
+            <button type="button" (click)="nextImage()" [attr.aria-label]="ui().nextImage">
+              →
+            </button>
+          </div>
+        }
+      </div>
+
+      <div class="screen-info">
+        <span class="section-eyebrow">
+          {{ ui().eyebrow }} · {{ screenIndex() + 1 }} {{ ui().of }} {{ filteredProjects().length }}
+        </span>
+        <h3 class="screen-title">{{ p.title[lang()] }}</h3>
+
+        <div class="screen-block">
+          <span class="screen-block-label">{{ ui().context }}</span>
+          <p class="screen-block-text">{{ p.summary[lang()] }}</p>
+        </div>
+
+        <div class="screen-block">
+          <span class="screen-block-label">{{ ui().built }}</span>
+          <ul class="screen-achievements">
+            @for (item of p.achievements[lang()].slice(0, 3); track item) {
+              <li>{{ item }}</li>
+            }
+          </ul>
+        </div>
+
+        <div class="screen-skills">
+          @for (skill of p.skills[lang()].slice(0, 4); track skill) {
+            <span class="screen-skill-chip">{{ skill }}</span>
+          }
+        </div>
+
+        <button type="button" class="btn btn-secondary screen-full-btn" (click)="openFullDetail()">
+          {{ ui().viewFull }}
+        </button>
+      </div>
+    </div>
+
+    <div class="screen-dots">
+      @for (proj of filteredProjects(); track proj.id; let i = $index) {
+        <button
+          type="button"
+          class="screen-dot"
+          [class.active]="i === screenIndex()"
+          (click)="goToProject(i)"
+          [attr.aria-label]="proj.title[lang()]"
+        ></button>
+      }
+    </div>
+  </div>
+}
+
+@if (lightboxImage(); as img) {
+  <div class="lightbox" (click)="closeLightbox()">
+    <button
+      type="button"
+      class="lightbox-close"
+      (click)="closeLightbox()"
+      [attr.aria-label]="ui().closeLightbox"
+    >
+      ✕
+    </button>
+    <img class="lightbox-img" [src]="img" alt="" (click)="$event.stopPropagation()" />
+  </div>
+}

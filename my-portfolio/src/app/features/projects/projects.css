@@ -1,0 +1,103 @@
+.projects-wide {
+  width: 100%;
+}
+
+.projects-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.projects-view-toggle {
+  display: flex;
+  gap: 2px;
+  border: 2px solid var(--color-ink);
+  border-radius: 999px;
+  padding: 3px;
+  margin-bottom: 20px;
+}
+
+.projects-view-btn {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 0.8rem;
+  padding: 7px 16px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-ink-soft);
+  cursor: pointer;
+}
+
+.projects-view-btn.active {
+  background: var(--color-ink);
+  color: var(--color-white);
+}
+
+.projects-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 24px;
+  border-bottom: 2px solid var(--color-line);
+}
+
+.projects-tab {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 0.98rem;
+  padding: 12px 20px;
+  border: none;
+  background: transparent;
+  color: var(--color-ink-soft);
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.projects-tab:hover {
+  color: var(--color-ink);
+}
+
+.projects-tab.active {
+  color: var(--color-red);
+  border-bottom-color: var(--color-orange);
+}
+
+.projects-hint {
+  font-family: var(--font-note);
+  color: var(--color-ink-soft);
+  font-size: 1.05rem;
+  margin: 0 0 14px;
+}
+
+.projects-scroll {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  padding: 4px 4px 20px;
+  scrollbar-color: var(--color-orange) var(--color-paper-alt);
+  scrollbar-width: thin;
+}
+
+.projects-scroll-item {
+  flex: 0 0 300px;
+  scroll-snap-align: start;
+}
+
+.projects-scroll::-webkit-scrollbar {
+  height: 8px;
+}
+
+.projects-scroll::-webkit-scrollbar-track {
+  background: var(--color-paper-alt);
+  border-radius: 999px;
+}
+
+.projects-scroll::-webkit-scrollbar-thumb {
+  background: var(--color-orange);
+  border-radius: 999px;
+}

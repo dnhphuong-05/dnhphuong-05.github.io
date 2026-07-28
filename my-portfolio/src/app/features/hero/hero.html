@@ -1,0 +1,90 @@
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-portrait-col">
+      <span class="hero-asterisk">✱</span>
+      <p class="hero-vertical-text">{{ ui().tagline }}</p>
+
+      <div class="hero-frame-deco"></div>
+      <div class="hero-portrait-wrap tape-corner">
+        <span class="hero-stamp">{{ ui().stamp }}</span>
+        <img
+          class="hero-portrait"
+          src="assets/illustrations/chibi-phuong.png"
+          alt="Chibi Hoài Phương đang học bài"
+        />
+
+        <div class="hero-platforms">
+          <span class="hero-platforms-label">{{ ui().platformsLabel }}</span>
+          <div class="hero-platforms-list">
+            @for (p of platforms; track p) {
+              <span class="hero-platform-chip">{{ p }}</span>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-content">
+      <h1 class="hero-title">{{ ui().title1 }} <span class="hero-name">{{ ui().name }}</span></h1>
+      <p class="hero-subtitle">{{ ui().subtitle }}</p>
+
+      <p class="hero-intro">
+        @if (lang() === 'en') {
+          I'm a <em>3rd-year E-commerce student</em> at UEL, VNU-HCM, who believes the best
+          digital products live in the space between <strong>operational reality</strong> and
+          <strong>structured thinking</strong>. I run and grow <em>online storefronts</em>, while
+          sharpening my <strong>business analysis</strong> and <strong>UI/UX design</strong>
+          skills — and I combine both to craft experiences people actually want to come back to.
+        } @else {
+          Mình là <em>sinh viên năm 3 ngành Thương mại điện tử</em> tại ĐH Kinh tế - Luật, ĐHQG
+          TP.HCM, tin rằng sản phẩm số tốt nhất nằm ở khoảng giao giữa
+          <strong>thực tế vận hành</strong> và <strong>tư duy hệ thống</strong>. Mình vận hành và
+          phát triển các <em>sàn thương mại điện tử</em>, song song rèn luyện kỹ năng
+          <strong>phân tích nghiệp vụ</strong> và <strong>thiết kế UI/UX</strong> — kết hợp cả hai
+          để tạo ra trải nghiệm mà người dùng thực sự muốn quay lại.
+        }
+      </p>
+
+      <div class="hero-actions">
+        <button type="button" class="btn btn-primary" (click)="goToProjects('van-hanh-san')">
+          {{ ui().ctaPrimary }}
+        </button>
+        <button type="button" class="btn btn-secondary" (click)="goToProjects('ba-ui-ux')">
+          {{ ui().ctaSecondary }}
+        </button>
+      </div>
+
+      <p class="hero-doodle-note">
+        <span class="hero-doodle-arrow">↷</span>
+        <span class="handwritten-note">{{ ui().doodle }}</span>
+      </p>
+
+      <div class="hero-badge">
+        <div class="hero-badge-role">
+          <span class="hero-badge-title">{{ ui().badgeRole }}</span>
+          <span class="hero-badge-sub">{{ ui().badgeSub }}</span>
+        </div>
+        <span class="hero-badge-duration">{{ ui().badgeDuration }}</span>
+      </div>
+
+      <div class="hero-skills">
+        <span class="hero-skills-label">
+          <span class="doodle-star">✦</span>
+          {{ ui().skillsLabel }}
+        </span>
+        <div class="hero-skills-row">
+          @for (skill of softwareSkills; track skill.abbr) {
+            <div
+              class="hero-skill-tile"
+              [style.background]="skill.bg"
+              [style.color]="skill.color"
+              [title]="skill.name[lang()]"
+            >
+              {{ skill.abbr }}
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

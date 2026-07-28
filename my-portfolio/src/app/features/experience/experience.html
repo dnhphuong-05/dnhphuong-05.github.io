@@ -1,0 +1,28 @@
+<section class="section experience" id="experience">
+  <div class="section-inner experience-inner">
+    <div>
+      <span class="section-eyebrow">{{ ui().eyebrow }}</span>
+      <h2 class="section-title">{{ ui().title }}</h2>
+
+      <ol class="timeline">
+        @for (item of items; track item.id) {
+          <li class="timeline-item">
+            <div class="timeline-marker"></div>
+            <div class="timeline-content">
+              <span class="timeline-period">{{ item.period }}</span>
+              <h3 class="timeline-title">{{ item.title[lang()] }}</h3>
+              <p class="timeline-desc">{{ item.description[lang()] }}</p>
+            </div>
+          </li>
+        }
+      </ol>
+    </div>
+
+    <aside class="experience-mascot-wrap">
+      <div class="experience-mascot-frame tape-corner tape-blue">
+        <img class="experience-mascot" src="assets/illustrations/chibi3.png" alt="Chibi mascot" />
+      </div>
+      <p class="handwritten-note">{{ ui().note }}</p>
+    </aside>
+  </div>
+</section>

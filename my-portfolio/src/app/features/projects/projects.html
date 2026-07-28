@@ -1,0 +1,62 @@
+<section class="section projects" id="projects">
+  <div class="section-inner">
+    <div class="projects-header">
+      <div>
+        <span class="section-eyebrow">{{ ui().eyebrow }}</span>
+        <h2 class="section-title">{{ ui().title }} <span class="doodle-star">✦</span></h2>
+      </div>
+
+      <div class="projects-view-toggle" role="group" aria-label="View mode">
+        <button
+          type="button"
+          class="projects-view-btn"
+          [class.active]="viewMode() === 'screen'"
+          (click)="setViewMode('screen')"
+        >
+          {{ ui().screenView }}
+        </button>
+        <button
+          type="button"
+          class="projects-view-btn"
+          [class.active]="viewMode() === 'card'"
+          (click)="setViewMode('card')"
+        >
+          {{ ui().cardView }}
+        </button>
+      </div>
+    </div>
+
+    <div class="projects-tabs" role="tablist">
+      @for (tab of tabs; track tab.id) {
+        <button
+          type="button"
+          role="tab"
+          class="projects-tab"
+          [class.active]="activeTab() === tab.id"
+          [attr.aria-selected]="activeTab() === tab.id"
+          (click)="selectTab(tab.id)"
+        >
+          {{ tab.label[lang()] }}
+        </button>
+      }
+    </div>
+  </div>
+
+  <div class="projects-wide">
+    @if (viewMode() === 'screen') {
+      <app-project-screen />
+    } @else {
+      <p class="projects-hint">{{ ui().hint }}</p>
+
+      <div class="projects-scroll">
+        @for (project of filteredProjects(); track project.id) {
+          <div class="projects-scroll-item">
+            <app-project-card [project]="project" />
+          </div>
+        }
+      </div>
+    }
+  </div>
+</section>
+
+<app-project-detail />

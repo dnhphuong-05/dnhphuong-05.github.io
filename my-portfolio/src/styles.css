@@ -1,0 +1,246 @@
+/* ===== Warm Editorial theme — "báo tường hiện đại" ===== */
+:root {
+  --color-orange: #ff6b35;
+  --color-red: #c1272d;
+  --color-yellow: #ffc857;
+  --color-teal: #2f7a6f;
+  --color-blue: #3b6ea5;
+  --color-paper: #fbf3e7;
+  --color-paper-alt: #f4e9d8;
+  --color-ink: #241a12;
+  --color-ink-soft: #5a4a3a;
+  --color-line: #e4d3ba;
+  --color-white: #fffdf9;
+
+  --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-note: 'Caveat', cursive;
+
+  --container-width: 1080px;
+  --radius: 6px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  position: relative;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background-image: radial-gradient(var(--color-ink) 0.6px, transparent 0.6px);
+  background-size: 18px 18px;
+  opacity: 0.035;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  line-height: 1.15;
+  margin: 0;
+  color: var(--color-ink);
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--color-red);
+}
+
+.section {
+  position: relative;
+  width: 100%;
+  padding: 72px 100px 84px;
+  border-bottom: 1px dashed var(--color-line);
+}
+
+@media (max-width: 1100px) {
+  .section {
+    padding-left: 40px;
+    padding-right: 40px;
+  }
+}
+
+@media (max-width: 640px) {
+  .section {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}
+
+.section::after {
+  content: '✂ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -';
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  bottom: -11px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-align: center;
+  font-size: 0.7rem;
+  letter-spacing: 2px;
+  color: var(--color-line);
+  background: inherit;
+  pointer-events: none;
+}
+
+.section:last-of-type {
+  border-bottom: none;
+}
+
+.section:last-of-type::after {
+  content: none;
+}
+
+.section-inner {
+  max-width: var(--container-width);
+  margin: 0 auto;
+}
+
+.section-eyebrow {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-red);
+  border-bottom: 3px solid var(--color-yellow);
+  padding-bottom: 6px;
+  margin-bottom: 20px;
+}
+
+.section-title {
+  font-size: clamp(1.7rem, 3vw, 2.4rem);
+  margin-bottom: 32px;
+}
+
+.handwritten-note {
+  font-family: var(--font-note);
+  color: var(--color-red);
+  font-size: 1.15rem;
+  transform: rotate(-2deg);
+  display: inline-block;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 12px 24px;
+  border-radius: var(--radius);
+  border: 2px solid var(--color-ink);
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn-primary {
+  background: var(--color-orange);
+  color: var(--color-white);
+  border-color: var(--color-orange);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--color-ink);
+}
+
+.btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 var(--color-ink);
+}
+
+/* Washi-tape corner accent — dùng trên card/ảnh để tạo cảm giác "ghim lên báo tường" */
+.tape-corner {
+  position: relative;
+}
+
+.tape-corner::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: 24px;
+  width: 64px;
+  height: 22px;
+  background: repeating-linear-gradient(
+    45deg,
+    var(--color-yellow),
+    var(--color-yellow) 6px,
+    #ffdb85 6px,
+    #ffdb85 12px
+  );
+  opacity: 0.9;
+  transform: rotate(-4deg);
+  box-shadow: 0 2px 3px rgba(36, 26, 18, 0.2);
+  z-index: 2;
+}
+
+.tape-corner.tape-blue::before {
+  left: auto;
+  right: 20px;
+  background: repeating-linear-gradient(
+    45deg,
+    var(--color-blue),
+    var(--color-blue) 6px,
+    #5b8dc4 6px,
+    #5b8dc4 12px
+  );
+  transform: rotate(5deg);
+}
+
+.tape-corner.tape-green::before {
+  background: repeating-linear-gradient(
+    45deg,
+    var(--color-teal),
+    var(--color-teal) 6px,
+    #47a191 6px,
+    #47a191 12px
+  );
+  transform: rotate(-6deg);
+}
+
+/* Sticker sao/chấm bi trang trí — rải rác quanh trang cho đỡ đơn điệu */
+.doodle-star {
+  display: inline-block;
+  color: var(--color-yellow);
+  -webkit-text-stroke: 1px var(--color-ink);
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+/* Drop-cap — chữ cái đầu to kiểu báo in, dùng cho đoạn mở bài */
+.dropcap::first-letter {
+  font-family: var(--font-serif);
+  font-weight: 800;
+  font-size: 3.4em;
+  float: left;
+  line-height: 0.8;
+  padding: 4px 8px 0 0;
+  color: var(--color-red);
+}

@@ -1,0 +1,27 @@
+<article class="project-card">
+  <div class="project-card-cover tape-corner" [class.tape-blue]="project().primaryGroup === 'ba-ui-ux'">
+    @if (project().images[0]; as cover) {
+      <img [src]="cover" [alt]="project().title[lang()]" loading="lazy" />
+    }
+    @if (secondaryLabel(); as label) {
+      <span class="project-card-badge">+ {{ label }}</span>
+    }
+  </div>
+
+  <div class="project-card-body">
+    <h3 class="project-card-title">{{ project().title[lang()] }}</h3>
+    <p class="project-card-summary">{{ project().summary[lang()] }}</p>
+
+    <ul class="project-card-skills">
+      @for (skill of project().skills[lang()]; track skill) {
+        <li>{{ skill }}</li>
+      }
+    </ul>
+
+    <button type="button" class="project-card-cta" (click)="openDetail()">
+      {{ ctaLabel() }}
+    </button>
+
+    <p class="project-card-source">{{ sourceLabel() }}: {{ project().sourceFile }}</p>
+  </div>
+</article>

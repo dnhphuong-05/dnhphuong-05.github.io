@@ -1,0 +1,59 @@
+@if (project(); as p) {
+  <div class="detail-backdrop" (click)="onBackdropClick($event)">
+    <article class="detail-sheet">
+      <button type="button" class="detail-close" (click)="close()" [attr.aria-label]="ui().close">
+        ✕
+      </button>
+
+      <header class="detail-header">
+        <span class="handwritten-note">{{ ui().eyebrow }}</span>
+        <h3 class="detail-title">{{ p.title[lang()] }}</h3>
+        <p class="detail-summary">{{ p.summary[lang()] }}</p>
+      </header>
+
+      @if (p.images.length) {
+        <div class="detail-gallery">
+          @for (img of p.images; track img) {
+            <img class="detail-gallery-img" [src]="img" [alt]="p.title[lang()]" loading="lazy" />
+          }
+        </div>
+      }
+
+      <div class="detail-body">
+        <section class="detail-block">
+          <h4 class="detail-block-title">{{ ui().achievements }}</h4>
+          <ul class="detail-achievements">
+            @for (item of p.achievements[lang()]; track item) {
+              <li>{{ item }}</li>
+            }
+          </ul>
+        </section>
+
+        <section class="detail-block">
+          <h4 class="detail-block-title">{{ ui().skills }}</h4>
+          <ul class="detail-skills">
+            @for (skill of p.skills[lang()]; track skill) {
+              <li>{{ skill }}</li>
+            }
+          </ul>
+        </section>
+
+        @if (p.links.length) {
+          <section class="detail-block">
+            <h4 class="detail-block-title">{{ ui().links }}</h4>
+            <div class="detail-links">
+              @for (link of p.links; track link.url) {
+                <a class="detail-link" [href]="link.url" target="_blank" rel="noopener">
+                  <span>{{ iconFor(link.type) }}</span>
+                  {{ link.label }}
+                </a>
+              }
+            </div>
+          </section>
+        }
+      </div>
+
+      <p class="detail-source">{{ ui().source }}: {{ p.sourceFile }}</p>
+    </article>
+  </div>
+}

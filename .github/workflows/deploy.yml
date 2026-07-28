@@ -1,0 +1,70 @@
+name: Deploy Angular to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'my-portfolio/**'
+      - '.github/workflows/deploy.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: my-portfolio/package-lock.json
+
+      - name: Install dependencies
+        working-directory: my-portfolio
+        run: npm ci
+
+      - name: Build Angular app
+        working-directory: my-portfolio
+        run: npx ng build --configuration production --base-href /
+
+      - name: Locate build output
+        id: locate
+        run: |
+          OUT_DIR=$(find my-portfolio/dist -maxdepth 2 -name index.html -exec dirname {} \; | head -n 1)
+          if [ -z "$OUT_DIR" ]; then
+            echo "Khong tim thay index.html trong dist/. Kiem tra lai buoc build."
+            exit 1
+          fi
+          echo "Found output dir: $OUT_DIR"
+          echo "dir=$OUT_DIR" >> "$GITHUB_OUTPUT"
+
+      - name: Add .nojekyll
+        run: touch "${{ steps.locate.outputs.dir }}/.nojekyll"
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ steps.locate.outputs.dir }}
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
